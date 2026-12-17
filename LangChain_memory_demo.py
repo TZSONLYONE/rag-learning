@@ -1,14 +1,10 @@
-from langchain.chat_models import init_chat_model
-import os
 from langchain.agents import create_agent
 from langchain.messages import HumanMessage
+from langchain_deepseek import ChatDeepSeek
 from langgraph.checkpoint.memory import InMemorySaver
 
-model = init_chat_model(
-    model="deepseek-chat",
-    model_provider="deepseek",
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url=os.getenv("DEEPSEEK_BASE_URL")
+model = ChatDeepSeek(
+    model="deepseek-flash"
 )
 
 
